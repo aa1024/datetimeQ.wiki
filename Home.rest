@@ -35,7 +35,6 @@ Format the date as per the given date format
 
     q)format["yy-mm-dd"; 2018.06.08]
 
-.. _lib-dtf-m-label:
 
 
 m
@@ -71,7 +70,7 @@ Returns Months as 1-12
 
     q)mm[2018.06.08]
 
-.. _lib-dtf-mmm-label:
+
 
 
 mmm
@@ -89,7 +88,7 @@ Months as Jan-Dec
 
     q)mmm[2018.06.08]
 
-.. _lib-dtf-mmmm-label:
+
 
 
 mmmm
@@ -125,7 +124,7 @@ Months as the first letter of the month
 
     q)mmmmm[2018.06.08]
 
-.. _lib-dtf-d-label:
+
 
 
 d
@@ -137,7 +136,7 @@ Days as 1-31
 
 :returns: Date
 
-.. _lib-dtf-dd-label:
+
 
 
 dd
@@ -155,7 +154,7 @@ Days as 01-31
 
     q)dd[2018.06.08]
 
-.. _lib-dtf-ddddd-label:
+
 
 
 ddddd
@@ -178,7 +177,7 @@ Days as Sunday-Saturday
 
     q)system"W 0"; dddd[2018.06.08]; system"W 2"
 
-.. _lib-dtf-ddddd-label:
+
 
 
 ddddd
@@ -201,7 +200,7 @@ Returns Returns Days as Sun-Sat
 
     q)system"W 0"; ddd[2018.06.08]; system"W 2"
 
-.. _lib-dtf-m-label:
+
 
 
 m
@@ -219,7 +218,7 @@ Returns Years as 1900-2099
 
     q)yyyy[2018.06.08]
 
-.. _lib-dtf-m-label:
+
 
 
 m
