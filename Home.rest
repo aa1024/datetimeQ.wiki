@@ -1,0 +1,244 @@
+Welcome to the datetimeQ wiki!
+
+
+===
+dtf
+===
+
+Datetime Formatter
+
+.. index:: lib;dtf
+
+
+[excel format](https://support.office.com/en-us/article/format-a-date-the-way-you-want-8e10019e-d5d8-47a1-ba95-db95123d273e)
+
+.. _lib-dtf-format-label:
+
+
+format
+~~~~~~
+
+Format the date as per the given date format
+
+:param f: Date formatter e.g. "dd-mm-yyyy"
+:param dt: Date to be formatted
+
+:returns: Formatted date
+
+.. code-block:: R
+
+
+
+    q)format["d/m/yyyy"; 2018.06.08]
+.. code-block:: R
+
+
+
+    q)format["d mmmm, dddd ,yyyy"; 2018.06.18]
+.. code-block:: R
+
+
+
+    q)format["yy-mm-dd"; 2018.06.08]
+
+.. _lib-dtf-m-label:
+
+
+m
+~
+
+Returns Months as 1-12
+
+:param x: Date to be formatted
+
+:returns: month
+
+.. code-block:: R
+
+
+
+    q)m[2018.06.08]
+
+.. _lib-dtf-mm-label:
+
+
+mm
+~~
+
+Returns Months as 1-12
+
+:param x: Date to be formatted
+
+:returns: month
+
+.. code-block:: R
+
+
+
+    q)mm[2018.06.08]
+
+.. _lib-dtf-mmm-label:
+
+
+mmm
+~~~
+
+Months as Jan-Dec
+
+:param x: Date to be formatted
+
+:returns: month
+
+.. code-block:: R
+
+
+
+    q)mmm[2018.06.08]
+
+.. _lib-dtf-mmmm-label:
+
+
+mmmm
+~~~~
+
+Months as January-December
+
+:param x: Date to be formatted
+
+:returns: month
+
+.. code-block:: R
+
+
+
+    q)mmmm[2018.06.08]
+
+.. _lib-dtf-mmmmm-label:
+
+
+mmmmm
+~~~~~
+
+Months as the first letter of the month
+
+:param x: Date to be formatted
+
+:returns: month
+
+.. code-block:: R
+
+
+
+    q)mmmmm[2018.06.08]
+
+.. _lib-dtf-d-label:
+
+
+d
+~
+
+Days as 1-31
+
+:param x: Date to be formatted
+
+:returns: Date
+
+.. _lib-dtf-dd-label:
+
+
+dd
+~~
+
+Days as 01-31
+
+:param x: Date to be formatted
+
+:returns: Date
+
+.. code-block:: R
+
+
+
+    q)dd[2018.06.08]
+
+.. _lib-dtf-ddddd-label:
+
+
+ddddd
+~~~~~
+
+Days as Sunday-Saturday
+
+:param x: Date to be formatted
+
+:returns: Day of the week
+
+.. code-block:: R
+
+
+
+    q)system"W 4"; dddd[2018.06.08]; system"W 2"
+.. code-block:: R
+
+
+
+    q)system"W 0"; dddd[2018.06.08]; system"W 2"
+
+.. _lib-dtf-ddddd-label:
+
+
+ddddd
+~~~~~
+
+Returns Returns Days as Sun-Sat
+
+:param x: Date to be formatted
+
+:returns: Day of the week
+
+.. code-block:: R
+
+
+
+    q)system"W 4"; ddd[2018.06.08]; system"W 2"
+.. code-block:: R
+
+
+
+    q)system"W 0"; ddd[2018.06.08]; system"W 2"
+
+.. _lib-dtf-m-label:
+
+
+m
+~
+
+Returns Years as 1900-2099
+
+:param x: Date to be formatted
+
+:returns: year
+
+.. code-block:: R
+
+
+
+    q)yyyy[2018.06.08]
+
+.. _lib-dtf-m-label:
+
+
+m
+~
+
+Returns Years as 00-99
+
+:param x: Date to be formatted
+
+:returns: year
+
+.. code-block:: R
+
+
+
+    q)yy[2018.06.08]
