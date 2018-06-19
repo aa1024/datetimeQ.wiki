@@ -2,7 +2,6 @@ Welcome to the datetimeQ wiki!
 
 
 
-~~~~~~
 dtf
 ~~~~~~
 
