@@ -1,11 +1,14 @@
 Welcome to the datetimeQ wiki!
 
 
+
+
 ===
 dtf
 ===
 
 Datetime Formatter
+
 
 
 
@@ -19,11 +22,11 @@ Format the date as per the given date format
 
 :returns: Formatted date
 
-.. code-block:: q
+.. code-block:: R
 
 
 
-    q)format["d/m/yyyy"; 2018.06.08]
+    q)format[fmt:"d/m/yyyy"; dt:2018.06.08]
 .. code-block:: R
 
 
@@ -33,7 +36,13 @@ Format the date as per the given date format
 
 
 
-    q)format["yy-mm-dd"; 2018.06.08]
+    q)format[f:"yy-mm-dd hh:uu:ss.000"; 2018.06.08T01:02:03.456]
+.. code-block:: R
+
+
+
+    q)do[1000;format[fmt:"yy-mm-dd hh:uu:ss.000 AM/PM"; dt:2018.06.08T21:02:03.456]]
+
 
 
 
@@ -44,7 +53,7 @@ Returns Months as 1-12
 
 :param x: Date to be formatted
 
-:returns: month
+:returns: PMnth
 
 .. code-block:: R
 
@@ -52,7 +61,7 @@ Returns Months as 1-12
 
     q)m[2018.06.08]
 
-.. _lib-dtf-mm-label:
+
 
 
 mm
@@ -106,7 +115,7 @@ Months as January-December
 
     q)mmmm[2018.06.08]
 
-.. _lib-dtf-mmmmm-label:
+
 
 
 mmmmm
@@ -136,6 +145,12 @@ Days as 1-31
 
 :returns: Date
 
+.. code-block:: R
+
+
+
+    q)d[2018.06.08]
+
 
 
 
@@ -160,7 +175,7 @@ Days as 01-31
 ddddd
 ~~~~~
 
-Days as Sunday-Saturday
+To get Days as Sunday-Saturday
 
 :param x: Date to be formatted
 
@@ -183,7 +198,7 @@ Days as Sunday-Saturday
 ddddd
 ~~~~~
 
-Returns Returns Days as Sun-Sat
+To get Days as Sun-Sat
 
 :param x: Date to be formatted
 
@@ -206,7 +221,7 @@ Returns Returns Days as Sun-Sat
 m
 ~
 
-Returns Years as 1900-2099
+To get Years as 1900-2099
 
 :param x: Date to be formatted
 
@@ -224,7 +239,7 @@ Returns Years as 1900-2099
 m
 ~
 
-Returns Years as 00-99
+To get Years as 00-99
 
 :param x: Date to be formatted
 
@@ -235,3 +250,283 @@ Returns Years as 00-99
 
 
     q)yy[2018.06.08]
+
+
+
+
+h
+~
+
+To get Hours as 0-23
+
+:param x: Date to be formatted
+
+:returns: Hours
+
+.. code-block:: R
+
+
+
+    q)h 01:05:21
+
+
+
+
+hh
+~~
+
+To get Hours as 00-23
+
+:param x: Date to be formatted
+
+:returns: Hours
+
+.. code-block:: R
+
+
+
+    q)hh 01:05:21
+
+
+
+
+h1
+~~
+
+To get Hours as 1-12
+
+:param x: Date to be formatted
+
+:returns: Hours
+
+.. code-block:: R
+
+
+
+    q)h1 01:05:21
+.. code-block:: R
+
+
+
+    q)h1 21:05:21
+
+
+
+
+hh1
+~~~
+
+To get Hours as 01-12
+
+:param x: Date to be formatted
+
+:returns: Hours
+
+.. code-block:: R
+
+
+
+    q)hh1 01:05:21
+.. code-block:: R
+
+
+
+    q)hh1 21:05:21
+
+
+
+
+u
+~
+
+To get Minutes as 0-59
+
+:param x: Date to be formatted
+
+:returns: Minutes
+
+.. code-block:: R
+
+
+
+    q)u x:21:05:21.123
+
+
+
+
+uu
+~~
+
+To get Minutes as 00-59
+
+:param x: Date to be formatted
+
+:returns: Minutes
+
+.. code-block:: R
+
+
+
+    q)uu 01:05:21
+
+
+
+
+s
+~
+
+To get Seconds as 0-59
+
+:param x: Date to be formatted
+
+:returns: seconds
+
+.. code-block:: R
+
+
+
+    q)s x:01:05:21
+
+
+
+
+ss1
+~~~
+
+To get Seconds as 00-59
+
+:param x: Date to be formatted
+
+:returns: seconds
+
+.. code-block:: R
+
+
+
+    q)ss1 01:05:21
+
+
+
+
+ampm0
+~~~~~
+
+To get Time as 4 AM
+
+:param x: Date to be formatted
+
+:returns: AM/PM
+
+.. code-block:: R
+
+
+
+    q)ampm0[21:05:21]
+
+
+
+
+ap0
+~~~
+
+To get Time as 4 A
+
+:param x: Date to be formatted
+
+:returns: A/P
+
+.. code-block:: R
+
+
+
+    q)ap0[21:05:21]
+
+
+
+
+ampm
+~~~~
+
+To get Time as 4 am
+
+:param x: Date to be formatted
+
+:returns: am/pm
+
+.. code-block:: R
+
+
+
+    q)ampm[21:05:21]
+
+
+
+
+ap
+~~
+
+To get Time as 4 a (a/p)
+
+:param x: Date to be formatted
+
+:returns: a/p
+
+.. code-block:: R
+
+
+
+    q)ap[21:05:21]
+
+
+
+
+ms3
+~~~
+
+To get 3 digits millisecond precision
+
+:param x: Date to be formatted
+
+:returns: milliseconds
+
+.. code-block:: R
+
+
+
+    q)ms3[x:21:05:21.123]
+
+
+
+
+ms2
+~~~
+
+To get 2 digits millisecond precision
+
+:param x: Date to be formatted
+
+:returns: milliseconds
+
+.. code-block:: R
+
+
+
+    q)ms2[x:21:05:21.123]
+
+
+
+
+ms1
+~~~
+
+To get 1 digit millisecond precision
+
+:param x: Date to be formatted
+
+:returns: millisecond
+
+.. code-block:: R
+
+
+
+    q)ms1[x:21:05:21.123]
